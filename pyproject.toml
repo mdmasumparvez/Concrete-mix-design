@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aci-mix-design"
+version = "1.0.0"
+description = "ACI PRC-211.1-22 concrete mix design calculator (terminal + PDF report)"
+requires-python = ">=3.8"
+dependencies = ["reportlab>=3.6", "pillow>=9.0"]
+
+[project.scripts]
+aci-mixdesign = "main:main"
+aci-mixdesign-web = "web_app:run"
+
+[tool.setuptools]
+py-modules = ["main", "cli", "report", "report_pdf", "models", "validation"]
+packages = ["calculations", "data"]
